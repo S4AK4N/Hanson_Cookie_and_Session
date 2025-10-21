@@ -4,9 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cookie & Session Demo</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Cookie & Session Demo (準備中)</h1>
-    <p>次のステップでコンテンツを追加します</p>
+    <div class="container">
+        <h1>🍪 Cookie & Session Demo</h1>
+        
+        <!-- ステータス表示 -->
+        <section class="section">
+            <h2>ステータス</h2>
+            <p>ステータス: <strong id="status">ローディング中...</strong></p>
+        </section>
+
+        <!-- ヘルスチェック結果 -->
+        <section class="section">
+            <h2>ヘルスチェック結果</h2>
+            <div id="health-result" class="result-box">
+                <p>ローディング中...</p>
+            </div>
+        </section>
+
+        <!-- Cookie 表示 -->
+        <section class="section">
+            <h2>現在のCookie</h2>
+            <div id="cookie-display" class="cookie-box">
+                <p>Cookie がありません</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
