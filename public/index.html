@@ -10,10 +10,35 @@
     <div class="container">
         <h1>🍪 Cookie & Session Demo</h1>
         
-        <!-- ステータス表示 -->
+        <!-- ログイン/ログアウトセクション -->
         <section class="section">
-            <h2>ステータス</h2>
-            <p>ステータス: <strong id="status">ローディング中...</strong></p>
+            <h2>認証</h2>
+            
+            <!-- ログインフォーム（未ログイン時に表示） -->
+            <div id="login-section">
+                <input type="text" id="user-id-input" placeholder="ユーザID を入力" />
+                <button onclick="login()">ログイン</button>
+            </div>
+            
+            <!-- ログイン後の情報表示 -->
+            <div id="user-section" style="display: none;">
+                <p>ログイン中: <strong id="current-user"></strong></p>
+                <button onclick="logout()">ログアウト</button>
+                <button onclick="fetchMe()">ユーザ情報取得</button>
+            </div>
+        </section>
+
+        <!-- ユーザ情報表示 -->
+        <section class="section" id="me-section" style="display: none;">
+            <h2>ユーザ情報 (/api/me)</h2>
+            <div id="me-result" class="result-box"></div>
+        </section>
+
+        <!-- カウンタセクション -->
+        <section class="section" id="counter-section" style="display: none;">
+            <h2>カウンタ (/api/counter)</h2>
+            <p>カウント: <strong id="counter-value">0</strong></p>
+            <button onclick="incrementCounter()">カウントアップ</button>
         </section>
 
         <!-- ヘルスチェック結果 -->

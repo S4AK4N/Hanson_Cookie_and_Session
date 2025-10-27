@@ -99,6 +99,49 @@ h2 {
     word-break: break-all;
 }
 
+/* ボタンとフォーム */
+input[type="text"] {
+    padding: 10px 15px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    margin-right: 10px;
+    width: 250px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-right: 10px;
+}
+
+button:hover {
+    background: #764ba2;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#user-section, #login-section {
+    margin-top: 15px;
+}
+
+#user-section p {
+    margin-bottom: 15px;
+}
+
 .cookie-table tr:hover {
     background: #f0f0f0;
 }
