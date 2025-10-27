@@ -26,6 +26,10 @@ func main() {
 	http.HandleFunc("/api/login", auth.HandleLogin(cfg, store))
 	http.HandleFunc("/api/logout", auth.HandleLogout(cfg, store))
 
+	// 保護されたエンドポイント（middleware でセッション検証）
+	http.HandleFunc("/api/me", auth.CheckSessionMiddleware(cfg, store, auth.HandleMe()))
+	http.HandleFunc("/api/counter", auth.CheckSessionMiddleware(cfg, store, auth.HandleCounter(cfg, store)))
+
 	// 静的ファイル配信（public/ ディレクトリ）
 	fs := http.FileServer(http.Dir("./public"))
 	http.Handle("/", fs)

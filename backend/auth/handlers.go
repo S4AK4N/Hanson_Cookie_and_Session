@@ -91,3 +91,80 @@ func HandleLogout(cfg *session.Config, store *session.Store) http.HandlerFunc {
 		})
 	}
 }
+
+// MeResponse は GET /api/me のレスポンスです
+type MeResponse struct {
+	UserID string `json:"userID"`
+}
+
+// HandleMe は GET /api/me を処理します（middleware で保護される想定）。
+// ミドルウェアが X-Session-UserID ヘッダに userID をセットしているので、それを返します。
+func HandleMe() http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			http.Error(w, `{"error": "method not allowed"}`, http.StatusMethodNotAllowed)
+			return
+		}
+
+		// ミドルウェアが設定した UserID を取得
+		userID := r.Header.Get("X-Session-UserID")
+		if userID == "" {
+			http.Error(w, `{"error": "user not found"}`, http.StatusUnauthorized)
+			return
+		}
+
+		// レスポンス
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		json.NewEncoder(w).Encode(MeResponse{
+			UserID: userID,
+		})
+	}
+}
+
+// CounterResponse は POST /api/counter のレスポンスです
+type CounterResponse struct {
+	Count int `json:"count"`
+}
+
+// HandleCounter は POST /api/counter を処理します（middleware で保護される想定）。
+// セッションごとのカウンタをインクリメントして返します。
+func HandleCounter(cfg *session.Config, store *session.Store) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			http.Error(w, `{"error": "method not allowed"}`, http.StatusMethodNotAllowed)
+			return
+		}
+
+		// Cookie からセッションID を取得
+		sessionID, found := cookie.GetSessionID(r, cfg)
+		if !found || sessionID == "" {
+			http.Error(w, `{"error": "no session"}`, http.StatusUnauthorized)
+			return
+		}
+
+		// セッションを取得
+		sess, found := store.Get(sessionID)
+		if !found {
+			http.Error(w, `{"error": "session not found"}`, http.StatusUnauthorized)
+			return
+		}
+
+		// カウンタをインクリメント（セッション属性に保存）
+		count := 0
+		if val, ok := sess.Attributes["counter"]; ok {
+			if c, ok := val.(int); ok {
+				count = c
+			}
+		}
+		count++
+		store.SetData(sessionID, "counter", count)
+
+		// レスポンス
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		json.NewEncoder(w).Encode(CounterResponse{
+			Count: count,
+		})
+	}
+}
