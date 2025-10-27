@@ -109,15 +109,7 @@ curl -X POST http://localhost:8080/api/logout -b cookies.txt
 - **フロントエンド**：Vanilla JavaScript（Fetch API）
 - **セッションストア**：インメモリ（`map[string]*Session` + `sync.RWMutex`）
 
-## 📖 学習リソース
 
-このプロジェクトは「最小ステップ・最適コミット粒度」で実装されています。
-
-各コミットで以下を学べます：
-- ステップ01-03：基本的な HTTP サーバとフロントエンド
-- ステップ04-05：セッションストアと Cookie 操作
-- ステップ06-07：認証機構と保護された API
-- ステップ08：フロントエンド統合
 
 ---
 
