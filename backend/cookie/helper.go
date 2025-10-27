@@ -29,8 +29,11 @@ func SetSessionCookie(w http.ResponseWriter, cfg *session.Config, sessionID stri
 	http.SetCookie(w, c)
 }
 
-// DeleteSessionCookie はセッション用 Cookie を無効化（削除）します。
-// MaxAge = -1 / Expires を過去にしてブラウザから消します。
+// DeleteSessionCookie は Cookie に格納されているセッションID を無効化し、
+// 実質的に Cookie 自体を無効化します。
+// - Value を空文字にして SID 値を消去
+// - MaxAge = -1 または Expires を過去日時に設定して、ブラウザに「削除」を指示
+// 一般的にはサーバー側の Store.Delete() と組み合わせて使用します。
 func DeleteSessionCookie(w http.ResponseWriter, cfg *session.Config) {
 	c := &http.Cookie{
 		Name:     cfg.CookieName,

@@ -5,6 +5,9 @@ import (
 	"log"
 	"net/http"
 	"os"
+
+	"handson-cookie-session/backend/auth"
+	"handson-cookie-session/backend/session"
 )
 
 func main() {
@@ -14,8 +17,14 @@ func main() {
 		port = "8080"
 	}
 
+	// セッション設定とストア初期化
+	cfg := session.NewConfig()
+	store := session.NewStore(cfg)
+
 	// ルーティング
 	http.HandleFunc("/api/health", handleHealth)
+	http.HandleFunc("/api/login", auth.HandleLogin(cfg, store))
+	http.HandleFunc("/api/logout", auth.HandleLogout(cfg, store))
 
 	// 静的ファイル配信（public/ ディレクトリ）
 	fs := http.FileServer(http.Dir("./public"))
